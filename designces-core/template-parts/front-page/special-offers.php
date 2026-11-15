@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Special offers section.
  *
@@ -11,19 +12,36 @@
 
 <section class="container-fluid pt-5 special-offers">
 
-	<h1 class="text-center pt-5">
-		<?php esc_html_e( 'Special Offers', 'designces-core' ); ?>
-	</h1>
+	<!-- Section header -->
+	<div class="special-offers__header">
 
-	<p class="text-center">
-		We offer a number of high quality toys to help keep
-		your pets healthy and spoiled!
-	</p>
+		<div class="special-offers__intro">
 
+			<h2 class="special-offers__title">
+				<?php esc_html_e('Special Offers', 'designces-core'); ?>
+			</h2>
+
+			<p class="special-offers__description">
+				We offer a number of high quality toys to help keep
+				your pets healthy and spoiled!
+			</p>
+
+		</div>
+
+		<!-- Shop all offers link -->
+		<a
+			class="special-offers__link"
+			href="<?php echo esc_url(get_permalink(wc_get_page_id('shop'))); ?>">
+			Shop All Offers
+		</a>
+
+	</div>
+
+	<!-- Product grid -->
 	<div class="pt-5 pb-5 special-offers__grid">
 
 		<?php
-		if ( class_exists( 'WooCommerce' ) ) {
+		if (class_exists('WooCommerce')) {
 
 			$sale_products = wc_get_products(
 				array(
@@ -34,7 +52,7 @@
 				)
 			);
 
-			foreach ( $sale_products as $product ) {
+			foreach ($sale_products as $product) {
 
 				get_template_part(
 					'template-parts/products/product-card',
@@ -43,7 +61,6 @@
 						'product' => $product,
 					)
 				);
-
 			}
 		}
 		?>

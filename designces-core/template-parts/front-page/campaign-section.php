@@ -250,90 +250,99 @@ $show_countdown = (
 
 <section class="container-fluid campaign-section">
 
-    <!-- =====================================================
+
+    <!-- Campaign Header and Countdown -->
+    <div class="campaign-section__top">
+
+
+        <!-- =====================================================
 	     CAMPAIGN HEADER
 	     ===================================================== -->
 
-    <header class="campaign-section__header">
+        <header class="campaign-section__header">
 
-        <?php if ($campaign_label) : ?>
+            <?php if ($campaign_label) : ?>
 
-            <p class="campaign-section__eyebrow">
-                <?php echo esc_html($campaign_label); ?>
-            </p>
+                <p class="campaign-section__eyebrow">
+                    <?php echo esc_html($campaign_label); ?>
+                </p>
 
-        <?php endif; ?>
-
-
-        <?php if ($campaign_title) : ?>
-
-            <h2 class="campaign-section__title">
-                <?php echo esc_html($campaign_title); ?>
-            </h2>
-
-        <?php endif; ?>
+            <?php endif; ?>
 
 
-        <?php if ($campaign_description) : ?>
+            <?php if ($campaign_title) : ?>
 
-            <div class="campaign-section__description">
-                <?php echo wp_kses_post(wpautop($campaign_description)); ?>
-            </div>
+                <h2 class="campaign-section__title">
+                    <?php echo esc_html($campaign_title); ?>
+                </h2>
 
-        <?php endif; ?>
-
-    </header>
+            <?php endif; ?>
 
 
-    <!-- =====================================================
+            <?php if ($campaign_description) : ?>
+
+                <div class="campaign-section__description">
+                    <?php echo wp_kses_post(wpautop($campaign_description)); ?>
+                </div>
+
+            <?php endif; ?>
+
+        </header>
+
+
+        <!-- =====================================================
 	     CAMPAIGN COUNTDOWN
 	     ===================================================== -->
 
-    <?php if ($show_countdown) : ?>
+        <?php if ($show_countdown) : ?>
 
-        <div class="campaign-section__countdown">
+            <div class="campaign-section__countdown">
 
-            <p class="campaign-section__countdown-label">
-                <?php esc_html_e('Offer ends in:', 'designces-core'); ?>
-            </p>
+                <p class="campaign-section__countdown-label">
+                    <?php esc_html_e('Offer ends in:', 'designces-core'); ?>
+                </p>
 
-            <div
-                class="campaign-countdown"
-                data-end-time="<?php echo esc_attr($campaign_end->format(DATE_ATOM)); ?>">
+                <div
+                    class="campaign-countdown"
+                    data-end-time="<?php echo esc_attr($campaign_end->format(DATE_ATOM)); ?>">
 
-                <div class="campaign-countdown__item">
-                    <span class="campaign-countdown__value" data-countdown-days>00</span>
-                    <span class="campaign-countdown__label">
-                        <?php esc_html_e('Days', 'designces-core'); ?>
-                    </span>
-                </div>
+                    <div class="campaign-countdown__item">
+                        <span class="campaign-countdown__value" data-countdown-days>00</span>
+                        <span class="campaign-countdown__label">
+                            <?php esc_html_e('Days', 'designces-core'); ?>
+                        </span>
+                    </div>
 
-                <div class="campaign-countdown__item">
-                    <span class="campaign-countdown__value" data-countdown-hours>00</span>
-                    <span class="campaign-countdown__label">
-                        <?php esc_html_e('Hours', 'designces-core'); ?>
-                    </span>
-                </div>
+                    <div class="campaign-countdown__item">
+                        <span class="campaign-countdown__value" data-countdown-hours>00</span>
+                        <span class="campaign-countdown__label">
+                            <?php esc_html_e('Hours', 'designces-core'); ?>
+                        </span>
+                    </div>
 
-                <div class="campaign-countdown__item">
-                    <span class="campaign-countdown__value" data-countdown-minutes>00</span>
-                    <span class="campaign-countdown__label">
-                        <?php esc_html_e('Minutes', 'designces-core'); ?>
-                    </span>
-                </div>
+                    <div class="campaign-countdown__item">
+                        <span class="campaign-countdown__value" data-countdown-minutes>00</span>
+                        <span class="campaign-countdown__label">
+                            <?php esc_html_e('Minutes', 'designces-core'); ?>
+                        </span>
+                    </div>
 
-                <div class="campaign-countdown__item">
-                    <span class="campaign-countdown__value" data-countdown-seconds>00</span>
-                    <span class="campaign-countdown__label">
-                        <?php esc_html_e('Seconds', 'designces-core'); ?>
-                    </span>
+                    <div class="campaign-countdown__item">
+                        <span class="campaign-countdown__value" data-countdown-seconds>00</span>
+                        <span class="campaign-countdown__label">
+                            <?php esc_html_e('Seconds', 'designces-core'); ?>
+                        </span>
+                    </div>
+
                 </div>
 
             </div>
 
-        </div>
+        <?php endif; ?>
 
-    <?php endif; ?>
+
+
+    </div>
 
 
     <!-- =====================================================

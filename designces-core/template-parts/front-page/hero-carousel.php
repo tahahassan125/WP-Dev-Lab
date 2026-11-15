@@ -7,7 +7,7 @@
  */
 ?>
 
-<section class="container-fluid px-0 pb-5">
+<section class="container-fluid px-0 "> <!--pb-5-->
 
     <div
         id="heroCarousel"

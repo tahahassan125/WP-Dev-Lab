@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Popular products section.
  *
@@ -8,17 +9,34 @@
 
 <section class="container-fluid popular-products">
 
-	<h1 class="text-center pt-5">Popular Products</h1>
+	<div class="popular-products__header">
 
-	<p class="text-center">
-		We offer a number of high quality toys to help keep
-		your pets healthy and spoiled!
-	</p>
+		<!-- Section heading and description -->
+		<div class="popular-products__intro">
+
+			<h2 class="popular-products__title">
+				The Crowd Favorites
+			</h2>
+
+			<p class="popular-products__description">
+				See what everyone is adding to their cart right now.
+			</p>
+
+		</div>
+
+		<!-- Best sellers link -->
+		<a
+			class="popular-products__link"
+			href="<?php echo esc_url(get_permalink(wc_get_page_id('shop'))); ?>">
+			Shop Best Sellers
+		</a>
+
+	</div>
 
 	<div class="pt-5 pb-5 popular-products__grid">
 
 		<?php
-		if ( class_exists( 'WooCommerce' ) ) {
+		if (class_exists('WooCommerce')) {
 
 			$popular_products = wc_get_products(
 				array(
@@ -30,7 +48,7 @@
 				)
 			);
 
-			foreach ( $popular_products as $product ) {
+			foreach ($popular_products as $product) {
 
 				get_template_part(
 					'template-parts/products/product-card',
@@ -39,7 +57,6 @@
 						'product' => $product,
 					)
 				);
-
 			}
 		}
 		?>

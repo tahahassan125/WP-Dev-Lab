@@ -24,6 +24,25 @@ if (! $card_product instanceof WC_Product) {
 $product_id  = $card_product->get_id();
 $product_url = get_permalink($product_id);
 
+
+/*
+ * ---------------------------------------------------------
+ * PRODUCT BADGE SETTINGS
+ * ---------------------------------------------------------
+ *
+ * Retrieve manually controlled badge settings from ACF.
+ */
+
+$new_badge = get_field('new_badge', $product_id);
+
+$trending_badge = get_field('trending_badge', $product_id);
+
+$limited_release_badge = get_field('limited_release_badge', $product_id);
+
+
+
+
+
 /*
  * ---------------------------------------------------------
  * PRODUCT IMAGES
@@ -103,17 +122,66 @@ $hover_image_id = ! empty($gallery_image_ids)
 		</a>
 
 
-		<!-- =================================================
-		     PRODUCT BADGES
-		     ================================================= -->
+		<?php
+		/*
+ * ---------------------------------------------------------
+ * PRODUCT BADGES
+ * ---------------------------------------------------------
+ *
+ * Multiple badges can be displayed on a single product.
+ *
+ * Display priority:
+ * 1. Limited Release
+ * 2. New
+ * 3. Trending
+ * 4. Sale
+ */
 
-		<?php if ($card_product->is_on_sale()) : ?>
+		if (
+			$limited_release_badge ||
+			$new_badge ||
+			$trending_badge ||
+			$card_product->is_on_sale()
+		) :
+		?>
 
 			<div class="product-card__badges">
 
-				<span class="product-card__badge product-card__badge--sale">
-					<?php esc_html_e('Sale', 'designces-core'); ?>
-				</span>
+				<?php if ($limited_release_badge) : ?>
+
+					<span class="product-card__badge product-card__badge--limited">
+						<?php esc_html_e('LIMITED RELEASE', 'designces-core'); ?>
+					</span>
+
+				<?php endif; ?>
+
+
+				<?php if ($new_badge) : ?>
+
+					<span class="product-card__badge product-card__badge--new">
+						<i class="bi bi-lightning-charge" aria-hidden="true"></i>
+						<?php esc_html_e('NEW', 'designces-core'); ?>
+					</span>
+
+				<?php endif; ?>
+
+
+				<?php if ($trending_badge) : ?>
+
+					<span class="product-card__badge product-card__badge--trending">
+						<?php esc_html_e('TRENDING', 'designces-core'); ?>
+					</span>
+
+				<?php endif; ?>
+
+
+				<?php if ($card_product->is_on_sale()) : ?>
+
+					<span class="product-card__badge product-card__badge--sale">
+						<?php esc_html_e('SALE', 'designces-core'); ?>
+					</span>
+
+				<?php endif; ?>
 
 			</div>
 

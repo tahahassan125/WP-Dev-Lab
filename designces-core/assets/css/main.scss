@@ -1,7 +1,3 @@
-// Custom.scss 
-// Option A: Include all of Bootstrap
-
-
 // =========================================================
 // Designces Core
 // Main stylesheet entry point
@@ -12,17 +8,54 @@
 // DESIGNCES CORE — THEME VARIABLES
 // ========================================
 
-// Brand colors.
+// ========================================
+// BRAND COLORS
+// ========================================
 $primary: rgb(127, 24, 127);
 $primary-opacity-8: rgba(127, 24, 127, 0.8);
 $gray: #E6E6E6;
 $sale: rgba(167, 4, 4, 0.8);
 
-// Typography.
-$headings-font-family: 'Nunito', sans-serif;
-$headings-font-weight: 800;
+// ========================================
+// TYPOGRAPHY — FONT FAMILIES
+// ========================================
+
+// Heading typography
+$font-family-heading: 'Montserrat', sans-serif;
+
+// Body typography
+$font-family-body: 'DM Sans', sans-serif;
+
+// UI typography (buttons, navigation, labels)
+$font-family-ui: 'DM Sans', sans-serif;
+
+//$headings-font-family: 'Nunito', sans-serif;
+//$headings-font-weight: 800;
 //$font-family-base: 'Poppins', sans-serif;
-$font-family-base: 'Source Sans Pro', sans-serif;  
+//$font-family-base: 'Source Sans Pro', sans-serif;  
+
+
+// ========================================
+// TYPOGRAPHY — FONT WEIGHTS
+// ========================================
+
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-weight-extrabold: 800;
+
+// ========================================
+// BOOTSTRAP TYPOGRAPHY OVERRIDES
+// ========================================
+
+// Bootstrap headings
+$headings-font-family: $font-family-heading;
+$headings-font-weight: $font-weight-bold;
+
+// Bootstrap body
+$font-family-base: $font-family-body;
+
 
 // ========================================
 // BOOTSTRAP THEME COLORS
@@ -42,7 +75,7 @@ $theme-colors: (
 // ========================================
 
 $custom-color: (
-	"icon-background": rgba(127, 24, 127, 0.2) 
+	"icon-background": rgba(127, 24, 127, 0.2)
 );
 
 $theme-colors: map-merge($theme-colors,
@@ -63,12 +96,10 @@ $utilities: (
 
 
 // Shared warm vertical gradient for homepage sections.
-$section-warm-gradient: linear-gradient(
-    180deg,
-    #F8F9FA 0%,
-    #E8EAEE 50%,
-    #DDE1E7 100%
-);
+$section-warm-gradient: linear-gradient(180deg,
+		#F8F9FA 0%,
+		#E8EAEE 50%,
+		#DDE1E7 100%);
 
 // ========================================
 // BOOTSTRAP
@@ -93,4 +124,3 @@ $section-warm-gradient: linear-gradient(
 @import "scss/product-card";
 
 @import "scss/footer";
-

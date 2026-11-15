@@ -8,27 +8,51 @@
 
 function designces_core_enqueue_assets()
 {
+	/**
+	 * Custom Google Font: Montserrat.
+	 */
+	wp_enqueue_style(
+		'designces-core-montserrat',
+		'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap',
+		array(),
+		null
+	);
+
+	/**
+	 * Custom Google Font: DM Sans.
+	 */
+	wp_enqueue_style(
+		'designces-core-dm-sans',
+		'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap',
+		array(),
+		null
+	);
+
+
 
 	/**
 	 * Custom Google Font: Source Sans Pro.
 	 */
-	wp_enqueue_style(
-		'designces-core-source-sans-pro',
-		'https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,400;0,700;1,600&display=swap',
-		array(),
-		null
-	);
+	//wp_enqueue_style(
+	//	'designces-core-source-sans-pro',
+	//	'https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,400;0,700;1,600&display=swap',
+	//	array(),
+	//	null
+	//);
 
 
 	/**
 	 * Custom Google Font: Nunito.
 	 */
-	wp_enqueue_style(
-		'designces-core-nunito',
-		'https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap',
-		array(),
-		null
-	);
+	//wp_enqueue_style(
+	//	'designces-core-nunito',
+	//	'https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap',
+	//	array(),
+	//	null
+	//);
+
+
+
 
 
 	/**
@@ -67,8 +91,8 @@ function designces_core_enqueue_assets()
 		get_template_directory_uri() . '/assets/css/main.css',
 		array(
 			'designces-core-style',
-			'designces-core-source-sans-pro',
-			'designces-core-nunito',
+			'designces-core-montserrat',
+			'designces-core-dm-sans',
 		),
 		filemtime(get_template_directory() . '/assets/css/main.css')
 	);
