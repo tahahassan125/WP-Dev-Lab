@@ -4,9 +4,16 @@
 // =========================================================
 
 
-// ========================================
-// DESIGNCES CORE — THEME VARIABLES
-// ========================================
+// ==================================================
+// DESIGNCES CORE — GLOBAL THEME CONFIGURATION
+// ==================================================
+
+
+// ==================================================
+// 1. CUSTOM THEME VARIABLES
+// These variables belong to Designces Core.
+// They are used across theme components and styles.
+// ==================================================
 
 // ========================================
 // BRAND COLORS
@@ -20,14 +27,11 @@ $sale: rgba(167, 4, 4, 0.8);
 // TYPOGRAPHY — FONT FAMILIES
 // ========================================
 
-// Heading typography
+// Heading , Body , UI typography 
 $font-family-heading: 'Montserrat', sans-serif;
-
-// Body typography
 $font-family-body: 'DM Sans', sans-serif;
-
-// UI typography (buttons, navigation, labels)
 $font-family-ui: 'DM Sans', sans-serif;
+
 
 //$headings-font-family: 'Nunito', sans-serif;
 //$headings-font-weight: 800;
@@ -44,6 +48,31 @@ $font-weight-medium: 500;
 $font-weight-semibold: 600;
 $font-weight-bold: 700;
 $font-weight-extrabold: 800;
+
+
+// ========================================
+// TYPOGRAPHY — FONT SIZES
+// ========================================
+
+$font-size-xs: 0.75rem;
+$font-size-sm: 0.875rem;
+$font-size-base: 1rem;
+$font-size-md: 1.125rem;
+$font-size-lg: 1.25rem;
+$font-size-xl: 1.5rem;
+$font-size-2xl: 1.75rem;
+$font-size-3xl: 2rem;
+
+
+
+// ========================================
+// TYPOGRAPHY — LINE HEIGHTS
+// ========================================
+
+$line-height-tight: 1.2;
+$line-height-normal: 1.5;
+$line-height-relaxed: 1.6;
+
 
 // ========================================
 // BOOTSTRAP TYPOGRAPHY OVERRIDES
@@ -101,17 +130,16 @@ $section-warm-gradient: linear-gradient(180deg,
 		#E8EAEE 50%,
 		#DDE1E7 100%);
 
-// ========================================
-// BOOTSTRAP
-// ========================================
+// ==================================================
+// 3. BOOTSTRAP FRAMEWORK IMPORT
+// ==================================================
 
 @import "bootstrap-5.3.8/scss/bootstrap";
 
-
-// ========================================
-// DESIGNCES CORE — COMPONENT STYLES
-// ========================================
-
+// ==================================================
+// 4. DESIGNCES CORE — COMPONENT STYLES
+// Import theme component styles after Bootstrap.
+// ==================================================
 
 @import "scss/header";
 
@@ -124,3 +152,18 @@ $section-warm-gradient: linear-gradient(180deg,
 @import "scss/product-card";
 
 @import "scss/footer";
+
+
+
+
+
+
+
+
+
+//Is structure mein clear separation hai:
+//- Section 1: Aapke custom theme variables.
+//- Section 2: Bootstrap ke default variables ki customization.
+//- Section 3: Bootstrap framework import.
+//- Section 4: Aapke theme ke component SCSS files.
+//Is tarah main.scss aapke theme ka central configuration point ban jayega.

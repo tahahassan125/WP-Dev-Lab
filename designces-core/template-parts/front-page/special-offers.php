@@ -10,7 +10,7 @@
  */
 ?>
 
-<section class="container-fluid pt-5 special-offers">
+<section class="container-fluid  special-offers"> <!--pt-5--> 
 
 	<!-- Section header -->
 	<div class="special-offers__header">

@@ -100,7 +100,7 @@
 		 */
 		document.documentElement.style.setProperty(
 			'--designces-main-header-bottom',
-			`${Math.max(0, headerBottom)}px`
+			`${Math.max(0, Math.ceil(headerBottom))}px`
 		);
 	}
 
@@ -112,7 +112,7 @@
 	 *
 	 * Calculate the header position when the page loads.
 	 */
-	updateNavigationOffset();
+	requestAnimationFrame(updateNavigationOffset);
 
 
 	/**

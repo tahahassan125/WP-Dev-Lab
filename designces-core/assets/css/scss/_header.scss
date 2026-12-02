@@ -1,12 +1,20 @@
+
+
+
+
 /************** HEADER **************/
 
 /* Announcement Bar */
 
 .announcement-bar {
+
+	// Centralized UI typography.
+	font-family: $font-family-ui;
+	font-size: $font-size-sm; // font-size: 0.8rem;
+	line-height: $line-height-normal;
+
 	// Desktop/default styles
 
-
-	font-size: 0.8rem;
 	border-bottom: 1px solid var(--bs-gray);
 
 	&__contacts,
@@ -59,9 +67,13 @@
 	// Site identity / title.
 	&__site-title {
 		color: $primary;
-		font-family: $headings-font-family;
-		font-size: 1.5rem;
-		font-weight: 800;
+		// Centralized heading typography.
+		font-family: $font-family-heading;  
+		font-size: $font-size-xl;
+		font-weight: $font-weight-extrabold;
+		line-height: $line-height-tight;
+
+
 		text-decoration: none;
 
 		&:hover {
@@ -74,45 +86,110 @@
 	&__search {
 
 		.aws-search-field {
-			font-size: 0.9rem;
+			// Centralized UI typography.
+			font-family: $font-family-ui;
+			font-size: $font-size-sm;
+			line-height: $line-height-normal;
+
+
 			padding-left: 1.4rem;
 			border-radius: 20px !important;
 		}
 	}
 
+
+
+	// Header action icons.
+
+	// Groups Track Order, Account and Cart icons.
+	&__actions {
+		display: flex;
+		align-items: center;
+
+		// Mobile and tablet: compact spacing between icons.
+		gap: 0.75rem;
+
+		// Desktop: provide more breathing space between icons.
+		@include media-breakpoint-up(lg) {
+			gap: 1.25rem;
+		}
+	}
+
+	// Individual header action icon styling.
+	&__action {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+
+		color: $primary;
+		text-decoration: none;
+		cursor: pointer;
+
+		// Icon size and vertical alignment.
+		.bi {
+			font-size: 1.35rem;
+			line-height: 1;
+		}
+
+		// Keep the brand color on hover.
+		&:hover {
+			color: $primary;
+		}
+	}
+
+
+
 	// Shopping cart.
 	&__cart {
 
 		&-icon {
+			position: relative;
 			display: inline-flex;
 			align-items: center;
 			justify-content: center;
-			margin-right: 0.35rem;
+
 			color: $primary;
 			text-decoration: none;
 
-			&:hover {
+			&:hover,
+			&:focus {
 				color: $primary;
+				text-decoration: none;
 			}
 
 			.bi {
-				font-size: 1.1rem;
+				font-size: 1.4rem;
 				line-height: 1;
 			}
 		}
 
-		&-summary {
-			color: $primary;
-			font-size: 0.9rem;
-			line-height: 1;
-			text-decoration: none;
+		// Cart item quantity badge.
+		&-count {
+			position: absolute;
+			top: -0.4rem;
+			right: -0.5rem;
 
-			&:hover {
-				color: $primary;
-				text-decoration: none;
-			}
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+
+			min-width: 1rem;
+			height: 1rem;
+			padding-inline: 0.2rem;
+
+			border-radius: 50%;
+			background-color: rgba(127, 24, 127, 0.2);
+			color: #000;
+
+			// Centralized badge typography.
+			font-family: $font-family-body;
+			font-size: $font-size-xs;
+			font-weight: $font-weight-bold;
+
+			line-height: 1;
 		}
 	}
+
 
 	// Mobile navigation toggle.
 	// Hidden on desktop by default.
@@ -148,6 +225,10 @@
 			display: flex;
 			align-items: center;
 			justify-content: center;
+
+			// Reduce the gap between the Cart and Hamburger.
+			padding-left: 0;
+
 			padding-top: 0.5rem;
 		}
 
@@ -182,13 +263,18 @@
 
 .main-navigation {
 
-	font-weight: 600;
+	// Centralized navigation typography.
+	font-family: $font-family-ui;
+	font-size: $font-size-sm;
+	font-weight: $font-weight-semibold;
+	line-height: $line-height-normal;
+
 
 	// ========================================
 	// NAVIGATION LINKS
 	// ========================================
 
-	.current-menu-item {
+	.current-menu-item>a {
 		background-color: rgb(149, 33, 149);
 	}
 
@@ -200,6 +286,18 @@
 		&:hover {
 			background-color: rgb(149, 33, 149);
 		}
+	}
+
+
+	a:focus-visible {
+		outline: 2px solid $white;
+		outline-offset: 2px;
+	}
+
+	// Hide focus outline for mouse interaction.
+	// Preserve visible focus indicator for keyboard users.
+	a:focus:not(:focus-visible) {
+		outline: none;
 	}
 
 	.sub-menu {
@@ -273,9 +371,12 @@
 		.offcanvas-title {
 			margin: 0;
 			color: $white;
-			font-family: $headings-font-family;
-			font-size: 1.25rem;
-			font-weight: 800;
+
+			// Centralized heading typography.
+			font-family: $font-family-heading;
+			font-size: $font-size-lg;
+			font-weight: $font-weight-extrabold;
+			line-height: $line-height-tight;
 		}
 
 		// ----------------------------------------

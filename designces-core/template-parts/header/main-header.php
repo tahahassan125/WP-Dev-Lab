@@ -9,7 +9,7 @@
 
 <header id="masthead" class="site-header">
 
-	<div class="container pt-2 pb-2">
+	<div class="container-fluid px-3 px-lg-4 pt-2 pb-2">
 
 		<div class="row align-items-center">
 
@@ -52,43 +52,70 @@
 			</div>
 
 
+
+
 			<!-- =====================================================
-			     Shopping Cart
-			     ===================================================== -->
+             Header Actions: Track Order, Account & Cart
+            ===================================================== -->
 
-			<div class="col site-header__cart d-flex justify-content-center justify-content-md-end align-items-center pt-2">
+			<div class="col site-header__actions d-flex justify-content-end align-items-center pt-2">
 
-				<?php if (function_exists('WC') && WC()->cart) : ?>
+				<!-- Track Order -->
+				<span
+					class="site-header__action site-header__track"
+					title="<?php esc_attr_e('Track Order (Coming Soon)', 'designces-core'); ?>"
+					aria-label="<?php esc_attr_e('Track Order (Coming Soon)', 'designces-core'); ?>">
+
+					<i class="bi bi-truck" aria-hidden="true"></i>
+
+				</span>
+
+
+				<!-- My Account -->
+				<?php if (function_exists('wc_get_page_permalink')) : ?>
 
 					<a
-						class="site-header__cart-icon"
-						href="<?php echo esc_url(wc_get_cart_url()); ?>"
-						aria-label="<?php esc_attr_e('View shopping cart', 'designces-core'); ?>">
-						<i class="bi bi-bag-dash" aria-hidden="true"></i>
-					</a>
+						class="site-header__action site-header__account"
+						href="<?php echo esc_url(wc_get_page_permalink('myaccount')); ?>"
+						aria-label="<?php esc_attr_e('My Account', 'designces-core'); ?>"
+						title="<?php esc_attr_e('My Account', 'designces-core'); ?>">
 
-					<a
-						class="site-header__cart-summary"
-						href="<?php echo esc_url(wc_get_cart_url()); ?>"
-						title="<?php esc_attr_e('View your shopping cart', 'designces-core'); ?>">
-						<?php
-						printf(
-							/* translators: 1: number of items, 2: cart total. */
-							_n(
-								'%1$d item – %2$s',
-								'%1$d items – %2$s',
-								WC()->cart->get_cart_contents_count(),
-								'designces-core'
-							),
-							WC()->cart->get_cart_contents_count(),
-							WC()->cart->get_cart_total()
-						);
-						?>
+						<i class="bi bi-person" aria-hidden="true"></i>
+
 					</a>
 
 				<?php endif; ?>
 
+
+				<!-- Shopping Cart -->
+				<div class="site-header__cart">
+
+					<?php if (function_exists('WC') && WC()->cart) : ?>
+
+						<?php $cart_count = WC()->cart->get_cart_contents_count(); ?>
+
+						<a
+							class="site-header__cart-icon"
+							href="<?php echo esc_url(wc_get_cart_url()); ?>"
+							aria-label="<?php esc_attr_e('View shopping cart', 'designces-core'); ?>"
+							title="<?php esc_attr_e('View shopping cart', 'designces-core'); ?>">
+
+							<i class="bi bi-bag-dash" aria-hidden="true"></i>
+
+							<?php if ($cart_count > 0) : ?>
+								<span class="site-header__cart-count">
+									<?php echo esc_html($cart_count); ?>
+								</span>
+							<?php endif; ?>
+
+						</a>
+
+					<?php endif; ?>
+
+				</div>
+
 			</div>
+
 
 
 			<!-- =====================================================

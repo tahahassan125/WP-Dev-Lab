@@ -1,3 +1,4 @@
+
 <?php
 /**
  * Footer widget area.
@@ -6,32 +7,32 @@
  */
 ?>
 
-<div class="bg-primary text-white pt-5 pb-5">
+<section class="footer-widgets bg-primary text-white pt-5 pb-5">
 
-	<div class="container">
+    <div class="container-fluid footer-widgets__container">
 
-		<div class="row">
+        <div class="row">
 
-			<div class="col-sm-6 col-md-2">
+            <div class="col-sm-6 col-md-2">
 
-				<?php dynamic_sidebar( 'footer-widget-col-one' ); ?>
+                <?php dynamic_sidebar( 'footer-widget-col-one' ); ?>
 
-			</div>
+            </div>
 
-			<div class="col-sm-6 col-md-2">
+            <div class="col-sm-6 col-md-2">
 
-				<?php dynamic_sidebar( 'footer-widget-col-two' ); ?>
+                <?php dynamic_sidebar( 'footer-widget-col-two' ); ?>
 
-			</div>
+            </div>
 
-			<div class="col-md-4 col-sm-12 ms-auto">
+            <div class="col-md-4 col-sm-12 ms-auto">
 
-				<?php dynamic_sidebar( 'footer-widget-col-three' ); ?>
+                <?php dynamic_sidebar( 'footer-widget-col-three' ); ?>
 
-			</div>
+            </div>
 
-		</div>
+        </div>
 
-	</div>
+    </div>
 
-</div>
+</section>

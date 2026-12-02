@@ -1,3 +1,4 @@
+
 <?php
 /**
  * Footer bottom area.
@@ -6,31 +7,35 @@
  */
 ?>
 
-<div class="container pt-2 pb-2">
+<div class="footer-bottom">
 
-	<div class="row d-flex align-items-center">
+    <div class="container-fluid footer-bottom__container pt-2 pb-2">
 
-		<div class="col">
+        <div class="row d-flex align-items-center">
 
-			<p>
-				&copy; <?php bloginfo( 'name' ); ?> <?php echo esc_html( date( 'Y' ) ); ?>
-				/ Created by
-				<a href="#" target="_blank" rel="noopener noreferrer">Designces</a>
-			</p>
+            <div class="col">
 
-		</div>
+                <p>
+                    &copy; <?php bloginfo( 'name' ); ?> <?php echo esc_html( date( 'Y' ) ); ?>
+                    / Created by
+                    <a href="#" target="_blank" rel="noopener noreferrer">Designces</a>
+                </p>
 
-		<div class="col h-25 d-inline-block text-end">
+            </div>
 
-			<img
-				src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/payment-methods.png' ); ?>"
-				class="img-fluid"
-				loading="lazy"
-				alt="Payment methods"
-			>
+            <div class="col h-25 d-inline-block text-end">
 
-		</div>
+                <img
+                    src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/payment-methods.png' ); ?>"
+                    class="img-fluid"
+                    loading="lazy"
+                    alt="Payment methods"
+                >
 
-	</div>
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
