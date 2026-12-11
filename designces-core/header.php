@@ -47,12 +47,11 @@
 		 */
 		$header_version = designces_core_get_header_version();
 
-
 		/**
-		 * Header components.
+		 * Header Layout.
 		 */
 		get_template_part(
-			'template-parts/header/' . $header_version . '/announcement-bar'
+			'template-parts/header/' . $header_version . '/header-layout'
 		);
 
 		get_template_part(

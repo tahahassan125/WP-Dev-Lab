@@ -1,10 +1,28 @@
 <?php
 
 /**
- * Header V2 — Announcement Bar.
+ * Header V2 - Announcement Bar
+ *
+ * Purpose:
+ * Displays promotional messages and important
+ * store announcements above the main header.
+ *
+ * Responsibilities:
+ * - Display announcement messages.
+ * - Provide previous and next navigation controls.
+ * - Support announcement rotation.
+ * - Maintain accessible announcement markup.
+ *
+ * JavaScript:
+ * Announcement rotation and navigation controls.
+ *
+ * SCSS:
+ * assets/scss/header/v2/_header.scss
  *
  * @package Designces_Core
  */
+
+defined('ABSPATH') || exit;
 ?>
 
 <aside

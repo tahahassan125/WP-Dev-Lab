@@ -158,6 +158,23 @@ $utilities: (
 
 // @import "scss/header";
 //@import "scss/header/v1/header";
+
+
+/**
+ * Header V2 - Main Header Styles
+ *
+ * Purpose:
+ * Styles the primary header layout.
+ *
+ * Responsibilities:
+ * - Header container and columns.
+ * - Brand logo.
+ * - Header alignment and spacing.
+ * - Responsive layout adjustments.
+ *
+ * BEM Block:
+ * .site-header
+ */
 @import "scss/header/v2/header";
 
 @import "scss/front-page";

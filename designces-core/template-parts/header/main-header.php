@@ -26,7 +26,7 @@
 				?>
 					<a
 						class="site-header__site-title"
-						href="<?php echo esc_url(home_url('/')); ?>"
+						href="<?php echo esc_url(home_url('/')); ?>" 
 						rel="home">
 						<?php bloginfo('name'); ?>
 					</a>

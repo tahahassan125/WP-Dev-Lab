@@ -1,17 +1,33 @@
-
 /**
- * Header V2 — Announcement Bar
+ * Header V2 - Announcement Bar
  *
- * Features:
- * - Automatic slide rotation
- * - Previous / Next navigation
- * - Infinite looping
- * - Autoplay timer reset after manual interaction
- * - Pause while browser tab is hidden
- * - Respect reduced-motion preference
+ * Purpose:
+ * Controls the interactive behavior of the announcement bar.
+ *
+ * Responsibilities:
+ * - Initialize announcement bar components.
+ * - Handle automatic slide rotation.
+ * - Handle previous and next navigation.
+ * - Support infinite slide looping.
+ * - Reset autoplay timer after manual navigation.
+ * - Pause autoplay when the browser tab is hidden.
+ * - Respect the user's reduced-motion preference.
+ * - Prevent duplicate component initialization.
+ *
+ * Dependencies:
+ * - header-announcement.php
+ * - Bootstrap Icons (icon presentation only).
+ *
+ * HTML Data Attributes:
+ * - data-announcement-bar
+ * - data-announcement-interval
+ * - data-announcement-slide
+ * - data-announcement-prev
+ * - data-announcement-next
  *
  * @package Designces_Core
  */
+
 
 (() => {
     'use strict';
