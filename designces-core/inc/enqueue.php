@@ -6,6 +6,17 @@
  * @package Designces_Core
  */
 
+/**
+ * Get the active header version.
+ *
+ * @return string
+ */
+function designces_core_get_header_version()
+{
+
+	return 'v2';
+}
+
 function designces_core_enqueue_assets()
 {
 	/**
@@ -126,6 +137,7 @@ function designces_core_enqueue_assets()
 	/**
 	 * Custom theme JavaScript.
 	 */
+
 	wp_enqueue_script(
 		'designces-core-script',
 		get_template_directory_uri() . '/assets/js/script.js',
@@ -133,6 +145,24 @@ function designces_core_enqueue_assets()
 		filemtime(get_template_directory() . '/assets/js/script.js'),
 		true
 	);
+
+	if ('v2' === designces_core_get_header_version()) {
+
+		$announcement_bar_js = get_template_directory()
+			. '/assets/js/header/v2/announcement-bar.js';
+
+		if (file_exists($announcement_bar_js)) {
+
+			wp_enqueue_script(
+				'designces-core-header-v2-announcement-bar',
+				get_template_directory_uri() . '/assets/js/header/v2/announcement-bar.js',
+				array(),
+				filemtime($announcement_bar_js),
+				true
+			);
+		}
+	}
+
 
 
 	/**

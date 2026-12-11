@@ -42,7 +42,7 @@
 					<?php
 					wp_nav_menu(
 						array(
-							'theme_location' => 'primary-navigation',
+							'theme_location' => 'primary-navigation', 
 							'menu_id'        => 'primary-menu',
 						)
 					);

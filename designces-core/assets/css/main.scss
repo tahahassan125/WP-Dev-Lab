@@ -27,16 +27,10 @@ $sale: rgba(167, 4, 4, 0.8);
 // TYPOGRAPHY — FONT FAMILIES
 // ========================================
 
-// Heading , Body , UI typography 
+// Heading, Body and UI typography
 $font-family-heading: 'Montserrat', sans-serif;
 $font-family-body: 'DM Sans', sans-serif;
 $font-family-ui: 'DM Sans', sans-serif;
-
-
-//$headings-font-family: 'Nunito', sans-serif;
-//$headings-font-weight: 800;
-//$font-family-base: 'Poppins', sans-serif;
-//$font-family-base: 'Source Sans Pro', sans-serif;  
 
 
 // ========================================
@@ -74,65 +68,86 @@ $line-height-normal: 1.5;
 $line-height-relaxed: 1.6;
 
 
-// ========================================
-// BOOTSTRAP TYPOGRAPHY OVERRIDES
-// ========================================
 
-// Bootstrap headings
+// ------------------------------------------
+// CUSTOM THEME COLORS
+// ------------------------------------------
+
+$custom-color: (
+    "icon-background": rgba(127, 24, 127, 0.2)
+);
+
+
+// ------------------------------------------
+// SHARED THEME STYLES
+// ------------------------------------------
+
+// Shared warm vertical gradient for homepage sections.
+$section-warm-gradient: linear-gradient(
+    180deg,
+    #F8F9FA 0%,
+    #E8EAEE 50%,
+    #DDE1E7 100%
+);
+
+
+// ==================================================
+// 2. BOOTSTRAP FRAMEWORK CONFIGURATION
+// These variables override Bootstrap's default settings.
+// Define them before importing Bootstrap.
+// ==================================================
+
+
+// ------------------------------------------
+// BOOTSTRAP TYPOGRAPHY OVERRIDES
+// ------------------------------------------
+
+// Headings
 $headings-font-family: $font-family-heading;
 $headings-font-weight: $font-weight-bold;
 
-// Bootstrap body
+// Body
 $font-family-base: $font-family-body;
 
 
-// ========================================
+// ------------------------------------------
 // BOOTSTRAP THEME COLORS
-// ========================================
-
+// ------------------------------------------
 // ye Bootstrap utilities/components ke liye custom theme colors generate karta hai.
 $theme-colors: (
-	"primary": $primary,
-	"primary-opacity-8": $primary-opacity-8,
-	"gray": $gray,
-	"sale": $sale
+    "primary": $primary,
+    "primary-opacity-8": $primary-opacity-8,
+    "gray": $gray,
+    "sale": $sale
+);
+
+// Merge custom colors into Bootstrap theme colors.
+$theme-colors: map-merge(
+    $theme-colors,
+    $custom-color
 );
 
 
-// ========================================
-// CUSTOM THEME COLORS
-// ========================================
-
-$custom-color: (
-	"icon-background": rgba(127, 24, 127, 0.2)
-);
-
-$theme-colors: map-merge($theme-colors,
-		$custom-color);
-
-
-// ========================================
-// CUSTOM BOOTSTRAP UTILITIES
-// ========================================
-
+// ------------------------------------------
+// BOOTSTRAP CUSTOM UTILITIES
+// ------------------------------------------
 
 $utilities: (
-	"rounded": (property: border-radius,
-		class: rounded,
-		values: (null: 1rem,
-			circle: 50%))
+    "rounded": (
+        property: border-radius,
+        class: rounded,
+        values: (
+            null: 1rem,
+            circle: 50%
+        )
+    )
 );
 
-
-// Shared warm vertical gradient for homepage sections.
-$section-warm-gradient: linear-gradient(180deg,
-		#F8F9FA 0%,
-		#E8EAEE 50%,
-		#DDE1E7 100%);
 
 // ==================================================
 // 3. BOOTSTRAP FRAMEWORK IMPORT
 // ==================================================
+
 
 @import "bootstrap-5.3.8/scss/bootstrap";
 
@@ -141,7 +156,9 @@ $section-warm-gradient: linear-gradient(180deg,
 // Import theme component styles after Bootstrap.
 // ==================================================
 
-@import "scss/header";
+// @import "scss/header";
+//@import "scss/header/v1/header";
+@import "scss/header/v2/header";
 
 @import "scss/front-page";
 
