@@ -1,0 +1,536 @@
+/* =========================================================
+   ANNOUNCEMENT BAR
+   ========================================================= */
+
+.site-header {
+
+    /* -----------------------------------------------------
+       Announcement
+       ----------------------------------------------------- */
+
+    &__announcement {
+        width: 100%;
+        background-color: #111111;
+        color: #ffffff;
+    }
+
+
+    /* -----------------------------------------------------
+       Announcement Slider
+       ----------------------------------------------------- */
+
+    &__announcement-slider {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.25rem;
+        padding: 0.5rem 2.75rem;
+        background-color: #111111;
+        color: #ffffff;
+    }
+
+
+    /* -----------------------------------------------------
+       Announcement Slides
+       ----------------------------------------------------- */
+
+    &__announcement-slides {
+        display: grid;
+        width: 100%;
+        min-width: 0;
+        place-items: center;
+    }
+
+
+    &__announcement-slide {
+        grid-area: 1 / 1;
+        width: 100%;
+        text-align: center;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity 0.35s ease,
+            visibility 0s linear 0.35s;
+
+        &.is-active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transition-delay: 0s;
+        }
+    }
+
+
+    /* -----------------------------------------------------
+       Announcement Text
+       ----------------------------------------------------- */
+
+    &__announcement-text {
+        margin: 0;
+        color: #ffffff;
+        font-family: $font-family-ui;
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: 0.03em;
+        text-align: center;
+        text-transform: uppercase;
+    }
+
+
+    /* -----------------------------------------------------
+       Announcement Controls
+       ----------------------------------------------------- */
+
+    &__announcement-control {
+        position: absolute;
+        top: 50%;
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: inherit;
+        font-size: 0.875rem;
+        cursor: pointer;
+        transform: translateY(-50%);
+        transition: opacity 0.2s ease;
+
+        &:hover {
+            opacity: 0.65;
+        }
+
+        &:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
+        }
+
+        &--prev {
+            left: 0;
+        }
+
+        &--next {
+            right: 0;
+        }
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+
+    /* -----------------------------------------------------
+       Responsive — Mobile
+       ----------------------------------------------------- */
+
+    @media (max-width: 575.98px) {
+
+        &__announcement-slider {
+            min-height: 2.125rem;
+            padding-inline: 2rem;
+        }
+
+        &__announcement-text {
+            font-size: 0.6875rem;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: 0.03em;
+        }
+
+        &__announcement-control {
+            width: 1.75rem;
+            height: 1.75rem;
+            font-size: 0.75rem;
+        }
+
+    }
+
+
+    /* -----------------------------------------------------
+       Accessibility — Reduced Motion
+       ----------------------------------------------------- */
+
+    @media (prefers-reduced-motion: reduce) {
+
+        &__announcement-slide,
+        &__announcement-control {
+            transition: none;
+        }
+
+    }
+
+}
+
+
+/* =========================================================
+   MAIN HEADER
+   ========================================================= */
+
+.site-header {
+
+    /* -----------------------------------------------------
+       Main Header
+       ----------------------------------------------------- */
+
+    &__main {
+        position: relative;
+        width: 100%;
+        background-color: #ffffff;
+        color: #111111;
+
+        .container-fluid {
+            padding-inline: clamp(1.5rem, 3vw, 3.5rem);
+        }
+    }
+
+
+    /* -----------------------------------------------------
+       Header Inner
+       ----------------------------------------------------- */
+
+    &__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 5rem;
+        gap: 2rem;
+    }
+
+
+    /* -----------------------------------------------------
+       Branding
+       ----------------------------------------------------- */
+
+    &__branding {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+    }
+
+
+    /* -----------------------------------------------------
+       Logo
+       ----------------------------------------------------- */
+
+    &__logo {
+        display: inline-flex;
+        align-items: center;
+        color: inherit;
+        text-decoration: none;
+    }
+
+
+    &__site-title {
+        font-family: $font-family-heading;
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+
+    /* WordPress Custom Logo */
+
+    &__branding .custom-logo-link {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    &__branding .custom-logo {
+        display: block;
+        width: auto;
+        max-width: 12rem;
+        max-height: 3.5rem;
+        object-fit: contain;
+    }
+
+
+    /* -----------------------------------------------------
+       Desktop Navigation
+       ----------------------------------------------------- */
+
+    &__navigation {
+        display: flex;
+        flex: 1 1 auto;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+    }
+
+
+    &__menu {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.75rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        >li {
+            position: relative;
+            margin: 0;
+            padding: 0;
+        }
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.75rem 0;
+            color: inherit;
+            font-family: $font-family-ui;
+            font-size: 0.875rem;
+            font-weight: 500;
+            line-height: 1.4;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+
+            &:hover {
+                opacity: 0.65;
+            }
+
+            &:focus-visible {
+                outline: 2px solid currentColor;
+                outline-offset: 3px;
+            }
+        }
+
+
+        /* Dropdown */
+
+        .sub-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            z-index: 10;
+            display: none;
+            min-width: 12rem;
+            margin: 0;
+            padding: 0.75rem 1rem;
+            background-color: #ffffff;
+            box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 10%);
+            list-style: none;
+
+            a {
+                display: flex;
+                padding: 0.5rem 0;
+                white-space: nowrap;
+            }
+        }
+
+        li:hover>.sub-menu,
+        li:focus-within>.sub-menu {
+            display: block;
+        }
+    }
+
+
+
+
+    /* -----------------------------------------------------
+   Header Actions
+   ----------------------------------------------------- */
+
+    &__actions {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 1.5rem;
+
+        a,
+        button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            height: auto;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: inherit;
+            font-size: 1.125rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+
+            &:hover {
+                opacity: 0.65;
+            }
+
+            &:focus-visible {
+                outline: 2px solid currentColor;
+                outline-offset: 3px;
+            }
+        }
+    }
+
+
+
+    /* -----------------------------------------------------
+       Mobile Navigation
+       ----------------------------------------------------- */
+
+    &__mobile-navigation {
+        display: none;
+        align-items: center;
+    }
+
+
+    &__menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font-size: 1.75rem;
+        cursor: pointer;
+
+        &:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 3px;
+        }
+    }
+
+
+    /* -----------------------------------------------------
+       Mobile Menu Drawer
+       ----------------------------------------------------- */
+
+    &__mobile-menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        z-index: 20;
+        padding: 1.5rem;
+        background-color: #ffffff;
+        box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 10%);
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+
+
+
+    /* -----------------------------------------------------
+   Responsive — Tablet & Mobile
+   ----------------------------------------------------- */
+
+    @media (max-width: 991.98px) {
+
+        &__inner {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 4.5rem;
+        }
+
+        &__branding {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: 1;
+            transform: translate(-50%, -50%);
+        }
+
+        &__site-title {
+            font-size: 1.125rem;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+        }
+
+        &__mobile-navigation {
+            display: flex;
+            order: 1;
+            margin-right: auto;
+        }
+
+        &__navigation {
+            display: none;
+        }
+
+        &__actions {
+            order: 2;
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+
+    }
+
+
+
+
+    /* -----------------------------------------------------
+   Responsive — Mobile
+   ----------------------------------------------------- */
+
+    @media (max-width: 575.98px) {
+
+        &__main {
+            .container-fluid {
+                padding-inline: 0.75rem;
+            }
+        }
+
+        &__inner {
+            min-height: 4rem;
+        }
+
+        &__branding .custom-logo {
+            max-width: 9rem;
+            max-height: 2.75rem;
+        }
+
+        &__actions {
+            gap: 0.25rem;
+
+            a,
+            button {
+                width: 1.5rem;
+                height: 1.5rem;
+                font-size: 0.9375rem;
+            }
+        }
+
+        &__menu-toggle {
+            width: 2.25rem;
+            height: 2.25rem;
+            font-size: 1.625rem;
+        }
+
+    }
+
+
+
+
+
+    /* -----------------------------------------------------
+       Accessibility — Reduced Motion
+       ----------------------------------------------------- */
+
+    @media (prefers-reduced-motion: reduce) {
+
+        &__actions a,
+        &__actions button,
+        &__menu a {
+            transition: none;
+        }
+
+    }
+
+}

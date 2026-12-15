@@ -1,0 +1,74 @@
+Recommended statement :
+Clean, Maintainable & Component-Based SCSS Architecture
+
+Maintain a clean, organized, block-wise SCSS structure with clearly separated component sections, consistent naming conventions, nested selectors, component-specific responsive styling, and accessibility rules.
+
+Is architecture ki characteristics :
+Standard	Meaning
+Clean	Unnecessary CSS aur duplication se bachna
+Maintainable	Future changes easy hona
+Component-Based	Har component ka separate section
+Block-Wise Organized	Clear headings aur logical grouping
+Consistent Naming	BEM-style naming convention
+Nested SCSS	Parent ke andar related selectors
+Responsive Organized	Har component ke apne responsive rules
+Accessibility-Aware	Focus states aur reduced-motion support
+
+
+Q Sure aapne bilkul sahi detect kia waisay console mai is tarah sai issues ki detections ko kya kehna chahiye ?
+Bilkul! Is tarah ki Console-based checking ko hum Frontend Layout Debugging & Diagnostics keh sakte hain.
+Aur jo humne abhi kiya, uska more specific naam hai:
+
+Responsive Layout Diagnostics — Horizontal Overflow Detection
+
+
+
+
+
+
+# DESIGNCES CORE — CSS/SCSS CODING RULES
+
+**Instruction:**
+
+Whenever writing, modifying, reviewing, or optimizing CSS/SCSS code for the Designces Core WordPress theme, strictly follow the following coding conventions.
+
+## Rule 01 — Typography
+
+- Always use `rem` for font sizes.
+- Always use `em` for letter spacing.
+- Always use unitless values for line-height.
+- Use **Montserrat** for headings.
+- Use **DM Sans** for body text and UI typography.
+
+## Rule 02 — Spacing
+
+- Always use `rem` for padding.
+- Always use `rem` for margin.
+- Always use `rem` for gap.
+- Maintain consistent spacing throughout components.
+
+## Rule 03 — Borders & Details
+
+- Use `px` for border thickness.
+- Use `px` for outline thickness.
+- Generally use `px` for box-shadow measurements.
+- Use `px` for precise 1px details and visual adjustments.
+
+## Rule 04 — Component Sizing
+
+- Use `rem` for general scalable component sizing.
+- Use `em` for text-relative button padding.
+- Use `em` for text-relative icon sizing.
+- Use `%`, `auto`, and other appropriate CSS values whenever required by the layout.
+
+## Implementation Requirements
+
+1. Apply these rules consistently to all new CSS/SCSS code.
+2. Follow the same conventions when modifying or refactoring existing code.
+3. Do not introduce inconsistent units without a valid technical reason.
+4. Prioritize responsive, scalable, maintainable CSS.
+5. Keep SCSS clean, organized, reusable, and component-based.
+6. If an existing implementation violates these rules, identify and correct the inconsistency when modifying that code.
+7. Preserve existing functionality and behavior when making styling changes.
+
+**Priority:** These conventions are mandatory for all Designces Core theme development unless a specific technical requirement justifies an exception.

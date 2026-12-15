@@ -1,0 +1,252 @@
+/* =========================================================
+   Product Card
+   ---------------------------------------------------------
+   Reusable WooCommerce product-card component.
+   Product data comes from WooCommerce; these styles only
+   control the visual presentation.
+   ========================================================= */
+
+.product-card {
+
+	/*
+	 * Main card container.
+	 */
+
+	position: relative;
+	margin-bottom: 1.5rem;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background-color: transparent;
+
+
+	/*
+	 * Product media area.
+	 *
+	 * Keeps every product image at the same 4:5 ratio.
+	 */
+	&__media {
+		position: relative;
+		width: 100%;
+		aspect-ratio: 4 / 5;
+		overflow: hidden;
+		background-color: #e9eaed;
+	}
+
+
+	/*
+	 * Product image link fills the complete media area.
+	 */
+	&__image-link {
+		display: block;
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+		text-decoration: none;
+	}
+
+
+	/*
+	 * Primary and secondary product images.
+	 */
+	&__image {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+
+		transition: opacity 0.3s ease;
+	}
+
+
+	/*
+	 * Secondary image.
+	 *
+	 * Hidden by default and shown on desktop hover.
+	 */
+	&__image--hover {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+	}
+
+
+
+	/*
+ * Product badges container.
+ */
+	&__badges {
+		position: absolute;
+		top: 0.75rem;
+		left: 0.75rem;
+		z-index: 2;
+
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.5rem;
+
+		pointer-events: none;
+	}
+
+
+	/*
+ * Individual product badge.
+ */
+	&__badge {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+
+		width: fit-content;
+
+		padding: 0.2rem 0.65rem;
+
+		border: 1px solid;
+		border-radius: 999px;
+
+		font-size: 0.75rem;
+		font-weight: 700;
+		line-height: 1;
+		white-space: nowrap;
+		text-transform: uppercase;
+	}
+
+
+	/*
+ * Limited Release badge.
+ */
+	&__badge--limited {
+		background-color: #dce8ff;
+		border-color: #8baae8;
+		color: $black;
+	}
+
+
+	/*
+ * New badge.
+ */
+	&__badge--new {
+		background-color: #ffedc5;
+		border-color: #ffe100;
+		color: $black;
+
+
+		gap: 0.25rem;
+
+		i {
+			font-size: 0.75rem;
+			line-height: 1;
+		}
+	}
+
+
+	/*
+ * Trending badge.
+ */
+	&__badge--trending {
+		background-color: #d9f7d5;
+		border-color: #68d65c;
+		color: $black;
+	}
+
+
+	/*
+ * Sale badge.
+ */
+	&__badge--sale {
+		background-color: #fff3b0;
+		border-color: #e5bd00;
+		color: $black;
+	}
+
+
+
+	/*
+	 * Product information area.
+	 */
+	&__content {
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+
+		padding: 0.65rem 0 1rem;
+
+		text-align: left;
+	}
+
+
+	/*
+     * Product title.
+     */
+	&__title {
+		margin: 0;
+
+		font-family: $font-family-body;
+		font-size: 0.9375rem;
+		font-weight: $font-weight-medium;
+		line-height: 1.25;
+
+		a {
+			color: $black;
+			text-decoration: none;
+
+			&:hover {
+				color: $primary;
+			}
+		}
+	}
+
+
+	/*
+ * Product price.
+ */
+	&__price {
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+		margin: 0;
+
+		font-family: $font-family-body;
+		font-size: 0.875rem;
+		font-weight: $font-weight-medium;
+		line-height: 1.4;
+
+		del {
+			order: 2;
+			color: #767676;
+			font-weight: $font-weight-regular;
+		}
+
+		ins {
+			order: 1;
+			color: $black;
+			background: none;
+			font-weight: $font-weight-bold;
+			text-decoration: none;
+		}
+	}
+
+
+	/*
+	 * Desktop hover image.
+	 *
+	 * Only enable image swapping on devices that actually
+	 * support hover. This prevents unwanted behavior on
+	 * touch devices.
+	 */
+	@media (hover: hover) and (pointer: fine) {
+
+		&__media:hover {
+
+			.product-card__image--hover {
+				opacity: 1;
+			}
+
+			.product-card__image:not(.product-card__image--hover) {
+				opacity: 0;
+			}
+		}
+	}
+}
